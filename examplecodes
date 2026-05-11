@@ -1,0 +1,76 @@
+// Tic-Tac-Toe in Lumina
+
+show "======================================"
+show "    WELCOME TO LUMINA TIC-TAC-TOE     "
+show "======================================"
+show "Instructions: Enter a number from 1 to 9"
+show "to place your mark on the board."
+show ""
+
+create array board as ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
+create variable player as "X"
+create variable turns as 0
+create variable game_over as 0
+
+create function show_board
+    show " " + board[0] + " | " + board[1] + " | " + board[2]
+    show "-----------"
+    show " " + board[3] + " | " + board[4] + " | " + board[5]
+    show "-----------"
+    show " " + board[6] + " | " + board[7] + " | " + board[8]
+    show ""
+end
+
+create function check_winner
+    create variable win as 0
+    
+    // Rows
+    if (board[0] == board[1]) and (board[1] == board[2]) then win = 1 end
+    if (board[3] == board[4]) and (board[4] == board[5]) then win = 1 end
+    if (board[6] == board[7]) and (board[7] == board[8]) then win = 1 end
+    
+    // Columns
+    if (board[0] == board[3]) and (board[3] == board[6]) then win = 1 end
+    if (board[1] == board[4]) and (board[4] == board[7]) then win = 1 end
+    if (board[2] == board[5]) and (board[5] == board[8]) then win = 1 end
+    
+    // Diagonals
+    if (board[0] == board[4]) and (board[4] == board[8]) then win = 1 end
+    if (board[2] == board[4]) and (board[4] == board[6]) then win = 1 end
+    
+    if win == 1 then
+        game_over = 1
+        show "Player " + player + " wins!"
+    end
+end
+
+while game_over == 0 do
+    show_board()
+    show "Player " + player + ", enter your move (1-9):"
+    create variable move as listen
+    
+    // Lumina converts numeric input strings to numbers automatically if possible
+    create variable index as move - 1
+    
+    if (board[index] != "X") and (board[index] != "O") then
+        board[index] = player
+        check_winner()
+        
+        if game_over == 0 then
+            turns = turns + 1
+            if turns == 9 then
+                game_over = 1
+                show_board()
+                show "It's a draw!"
+            otherwise
+                if player == "X" then
+                    player = "O"
+                otherwise
+                    player = "X"
+                end
+            end
+        end
+    otherwise
+        show "Invalid move! Try again."
+    end
+end

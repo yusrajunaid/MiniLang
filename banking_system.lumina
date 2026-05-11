@@ -1,0 +1,133 @@
+// LUMINA BANKING SYSTEM
+// ------------------------------------
+
+create variable accountNumbers as []
+create variable accountNames as []
+create variable accountPasswords as []
+create variable accountBalances as []
+create variable accountCount as 0
+
+create variable systemRunning as 1
+
+while systemRunning == 1 do
+    show "--------------------------------"
+    show "WELCOME TO LUMINA BANKING SYSTEM"
+    show "--------------------------------"
+    show "1. CREATE ACCOUNT"
+    show "2. LOGIN ACCOUNT"
+    show "3. SHUTDOWN SYSTEM"
+    show "CHOOSE OPTION (1-3):"
+    
+    create variable choice as listen
+    
+    if choice == 1 then
+        show "--- CREATE NEW ACCOUNT ---"
+        show "Enter Account Number (Numeric):"
+        create variable accNum as listen
+        
+        show "Enter Owner Name:"
+        create variable accName as listen
+        
+        show "Enter Password:"
+        create variable accPass as listen
+        
+        show "Enter Initial Deposit Amount:"
+        create variable accBal as listen
+        
+        // Save to our "database" (arrays)
+        accountNumbers[accountCount] = accNum
+        accountNames[accountCount] = accName
+        accountPasswords[accountCount] = accPass
+        accountBalances[accountCount] = accBal
+        
+        accountCount = accountCount + 1
+        
+        show "SUCCESS: Account created for " + accName
+        show "Account Number: " + accNum
+        
+    otherwise
+        if choice == 2 then
+            show "--- LOGIN ---"
+            show "Enter Account Number:"
+            create variable loginNum as listen
+            
+            show "Enter Password:"
+            create variable loginPass as listen
+            
+            // Search for account
+            create variable foundIndex as -1
+            create variable i as 0
+            while i < accountCount do
+                if accountNumbers[i] == loginNum then
+                    if accountPasswords[i] == loginPass then
+                        foundIndex = i
+                    end
+                end
+                i = i + 1
+            end
+            
+            if foundIndex == -1 then
+                show "ERROR: Invalid Account Number or Password!"
+            otherwise
+                show "LOGIN SUCCESSFUL! Welcome " + accountNames[foundIndex]
+                
+                create variable loggedIn as 1
+                while loggedIn == 1 do
+                    show "--- ACCOUNT MENU (" + accountNames[foundIndex] + ") ---"
+                    show "1. CHECK BALANCE"
+                    show "2. WITHDRAW MONEY"
+                    show "3. DEPOSIT MONEY"
+                    show "4. CHANGE PASSWORD"
+                    show "5. LOGOUT"
+                    show "CHOOSE OPTION (1-5):"
+                    
+                    create variable userAction as listen
+                    
+                    if userAction == 1 then
+                        show "Your Current Balance is: " + accountBalances[foundIndex]
+                    otherwise
+                        if userAction == 2 then
+                            show "Enter amount to withdraw:"
+                            create variable amount as listen
+                            if amount > accountBalances[foundIndex] then
+                                show "ERROR: Insufficient balance!"
+                            otherwise
+                                accountBalances[foundIndex] = accountBalances[foundIndex] - amount
+                                show "Withdrawal Successful!"
+                                show "Remaining Balance: " + accountBalances[foundIndex]
+                            end
+                        otherwise
+                            if userAction == 3 then
+                                show "Enter amount to deposit:"
+                                create variable depAmount as listen
+                                accountBalances[foundIndex] = accountBalances[foundIndex] + depAmount
+                                show "Deposit Successful!"
+                                show "New Balance: " + accountBalances[foundIndex]
+                            otherwise
+                                if userAction == 4 then
+                                    show "Enter New Password:"
+                                    create variable newPass as listen
+                                    accountPasswords[foundIndex] = newPass
+                                    show "Password changed successfully!"
+                                otherwise
+                                    if userAction == 5 then
+                                        loggedIn = 0
+                                        show "Logged out."
+                                    end
+                                end
+                            end
+                        end
+                    end
+                end
+            end
+            
+        otherwise
+            if choice == 3 then
+                systemRunning = 0
+                show "Shutting down system... Goodbye!"
+            otherwise
+                show "Invalid Option!"
+            end
+        end
+    end
+end

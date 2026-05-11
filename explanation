@@ -1,0 +1,276 @@
+AST.cpp
+Why we created it: We created this file to define the "shapes" of different commands in our language. For example, what an "if" statement looks like or what a "plus" math operation looks like.
+What is in it: It contains different classes for things like Math, If statements, Loops, and Variable names.
+How it works: It acts like a storage box for data. When the parser reads your code, it puts the data into these AST classes to keep it organized.
+Concepts used: We used Inheritance and Classes here. Every command is a child of a basic "Expression" or "Statement" class.
+
+
+Token.cpp
+Why we created it: This file defines what a "word" is in our language. Before the computer can understand code, it needs to know what each word means.
+What is in it: It has a class called Token that stores the word's type (like a number or a keyword), the actual text, and the line number.
+How it works: It creates a small object for every word found in your code. This helps the computer know that "show" is a command and "10" is a number.
+Concepts used: We used Encapsulation here. The data is hidden, and we use getter functions like getType() to see it.
+
+Lexer.cpp
+Why we created it: This file is the "Reader". It reads your code letter by letter and turns it into a list of words (Tokens).
+What is in it: It contains a big loop that looks at every character and decides if it is a space, a letter, or a symbol.
+How it works: It reads the whole file. If it see 's-h-o-w', it knows that is the "show" token. If it see '1-0', it knows that is a "number" token.
+Concepts used: We used Loops, If-Else logic, and Strings to read and check the characters.
+
+
+Parser.cpp
+Why we created it: This is the "Grammar Teacher". It checks if your code is written correctly according to the rules of our language.
+What is in it: It has many functions that check the order of words. For example, it checks if an "if" is followed by a "then".
+How it works: it takes the list of words from the Lexer and builds a "Tree" (the AST). If you write something wrong, like "show as", it tells you there is a syntax error.
+Concepts used: We used Recursion and Pointers here. The functions call each other to build the structure of the code.
+
+
+Environment.cpp
+Why we created it: This is the "Brain Memory". It is used to store and remember all your variables while the program is running.
+What is in it: It has a map that saves variable names (like "balance") and their values (like 1000).
+How it works: When you create a variable, this file saves it. When you ask for the balance later, this file looks it up in its memory and gives you the value.
+Concepts used: We used Maps (Dictionaries) and Memory management here. It also handles "Scopes", which means it knows which variables belong inside a function.
+
+
+Interpreter.cpp
+Why we created it: This is the "Worker". It is the most important part because it actually runs the code and does the work.
+What is in it: It has logic to do math, run loops, check if-statements, and print text to the terminal.
+How it works: It looks at the "Tree" made by the Parser and follows the instructions. If the tree says "add 5 and 5", the interpreter does the math and gives back 10.
+Concepts used: We used the Visitor Pattern (an OOP concept) to visit each part of the code and execute it. We also used Exception Handling to catch errors.
+
+
+Lumina_Server.cpp
+Why we created it: This is the "Host" or "Bridge". It creates a local server on your computer so you can open the IDE in your web browser.
+What is in it: It has networking code (WinSock) that listens for connections on Port 8080.
+How it works: When you open localhost:8080, this file sends the "index.html" file to your browser so you can see the IDE.
+Concepts used: We used Networking, File Reading, and basic C++ Logic 
+
+index.html
+Why we created it: This is the "Interface". It is the actual website that looks like VS Code where you type your code and see the terminal.
+What is in it: it contains HTML for the design, CSS for the dark theme, and JavaScript to handle the buttons and the terminal.
+How it works: When you click "Run", the JavaScript inside this file sends your code to the interpreter and shows the results in the terminal window.
+Concepts used: We used Web Design (HTML/CSS) and Scripting (JavaScript).
+
+
+Lumina_Simplified.cpp
+Why we created it: This is the "All-in-One" file. We put the entire project into this single file so it is very easy for you to show to your teacher during the viva.
+What is in it: It has everything—the Lexer, Parser, and Interpreter—all in one place.
+How it works: It runs exactly like the big project but doesn't require many different files. You can just compile this one file and it works.
+Concepts used: This file shows every single OOP concept: Classes, Inheritance, Polymorphism, Friend functions, and Templates.
+
+
+
+
+
+
+
+
+
+AST.cpp
+
+Why we made it:
+We made this file to store different parts of our language like if statements, loops, math operations, and variables.
+
+What is inside:
+It contains classes for expressions and statements.
+
+How it works:
+When the parser reads the code, it stores the code structure inside these classes.
+
+Concepts used:
+
+Classes
+Inheritance
+Polymorphism
+Token.cpp
+
+Why we made it:
+We made this file to represent every word or symbol in the language.
+
+What is inside:
+It contains a Token class with:
+
+token type
+value/text
+line number
+
+How it works:
+Each word in the code becomes a token object.
+
+Example:
+
+show → keyword token
+10 → number token
+
+Concepts used:
+
+Encapsulation
+Classes
+
+
+
+
+
+
+
+Lexer.cpp
+
+Why we made it:
+This file reads the code and breaks it into tokens.
+
+What is inside:
+It has logic to read characters one by one.
+
+How it works:
+It checks every character:
+
+letters → words/keywords
+numbers → number tokens
+symbols → operator tokens
+
+Then it creates tokens from them.
+
+Concepts used:
+
+Loops
+If-Else
+Strings
+Parser.cpp
+
+Why we made it:
+This file checks whether the code is written correctly.
+
+What is inside:
+Functions that follow the grammar rules of the language.
+
+How it works:
+It takes tokens from the lexer and builds the AST tree.
+
+If syntax is wrong, it gives an error.
+
+Concepts used:
+
+Recursion
+Pointers
+Functions
+
+
+
+
+
+
+
+
+
+
+Environment.cpp
+
+Why we made it:
+This file stores variables while the program runs.
+
+What is inside:
+A map that stores variable names and values.
+
+How it works:
+When a variable is created, it is saved here.
+When needed later, the value is taken from here.
+
+Example:
+balance = 1000
+
+Concepts used:
+
+Maps
+Memory management
+Scope handling
+Interpreter.cpp
+
+Why we made it:
+This file actually runs the program.
+
+What is inside:
+Logic for:
+
+math
+loops
+conditions
+printing output
+
+How it works:
+It reads the AST tree and executes every instruction.
+
+Example:
+If AST says 5 + 5, interpreter calculates 10.
+
+Concepts used:
+
+Visitor Pattern
+Polymorphism
+Exception Handling
+Lumina_Server.cpp
+
+Why we made it:
+This file runs a local server for the IDE.
+
+What is inside:
+Networking code using WinSock.
+
+How it works:
+When user opens localhost:8080, this file sends the IDE webpage to the browser.
+
+Concepts used:
+
+Networking
+File handling
+Server logic
+index.html
+
+Why we made it:
+This is the frontend of the project.
+
+What is inside:
+
+HTML → structure
+CSS → design
+JavaScript → functionality
+
+How it works:
+User writes code in browser.
+When Run button is clicked, JavaScript sends the code to the backend and shows output.
+
+Concepts used:
+
+HTML
+CSS
+JavaScript
+
+
+
+
+
+
+
+
+
+Lumina_Simplified.cpp
+
+Why we made it:
+We combined the whole project into one file for easy testing and viva demonstration.
+
+What is inside:
+
+Lexer
+Parser
+Interpreter
+All together in one file.
+
+How it works:
+It works like the full project but does not need multiple files.
+
+Concepts used:
+
+Classes
+Inheritance
+Polymorphism
+Templates
+Friend Functions

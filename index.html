@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniLang VSC | Resizable Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0d1117;
+            --sidebar: #161b22;
+            --editor: #0d1117;
+            --accent: #58a6ff;
+            --terminal: #010409;
+            --border: #30363d;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg);
+            color: #c9d1d9;
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .vsc-sidebar { width: 50px; background: var(--sidebar); border-right: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; padding-top: 20px; gap: 20px; flex-shrink: 0; }
+        .sidebar-icon { width: 24px; height: 24px; background: rgba(255,255,255,0.1); border-radius: 4px; }
+        
+        .workspace { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+        
+        .tabs { height: 35px; background: var(--sidebar); display: flex; align-items: center; padding-left: 20px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+        .tab { background: var(--editor); padding: 8px 20px; font-size: 12px; border-top: 1px solid var(--accent); display: flex; align-items: center; gap: 8px; }
+
+        /* Editor Area */
+        .editor-container { 
+            flex: 1; 
+            display: flex; 
+            background: var(--editor); 
+            position: relative; 
+            min-height: 100px;
+            overflow: hidden;
+        }
+        .line-numbers { width: 45px; padding-top: 20px; text-align: right; padding-right: 10px; color: #484f58; font-family: 'Fira Code', monospace; font-size: 14px; user-select: none; }
+        textarea { flex: 1; background: transparent; border: none; outline: none; color: #e6edf3; font-family: 'Fira Code', monospace; font-size: 15px; padding: 20px 10px; resize: none; line-height: 1.6; }
+
+        /* RESIZE HANDLE */
+        .resizer {
+            height: 4px;
+            background: var(--border);
+            cursor: ns-resize;
+            transition: background 0.2s;
+            z-index: 100;
+        }
+        .resizer:hover { background: var(--accent); }
+
+        /* Terminal Container */
+        .terminal-container { 
+            height: 250px; /* Default height */
+            min-height: 150px;
+            background: var(--terminal); 
+            border-top: 1px solid var(--border); 
+            display: flex; 
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .terminal-header { padding: 8px 20px; font-size: 11px; font-weight: 600; color: #8b949e; display: flex; gap: 20px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+        .terminal-header span { cursor: pointer; }
+        .active-term { color: #fff; border-bottom: 1px solid var(--accent); padding-bottom: 4px; }
+
+        /* Terminal Output Area with Scrolling */
+        #terminal-output { 
+            flex: 1; 
+            padding: 15px 20px; 
+            font-family: 'Fira Code', monospace; 
+            font-size: 13px; 
+            overflow-y: auto; 
+            white-space: pre-wrap; 
+            color: #d1d5db;
+            scroll-behavior: smooth;
+        }
+
+        .input-line { display: flex; padding: 0 20px 15px 20px; gap: 10px; align-items: center; flex-shrink: 0; }
+        .prompt { color: var(--accent); font-weight: bold; }
+        #terminal-input { background: transparent; border: none; outline: none; color: #fff; font-family: 'Fira Code', monospace; font-size: 13px; flex: 1; }
+
+        .run-btn { position: absolute; top: 10px; right: 20px; background: #238636; color: white; border: none; padding: 6px 15px; border-radius: 4px; font-size: 12px; font-weight: 600; cursor: pointer; z-index: 10; }
+        .run-btn:hover { background: #2ea043; }
+    </style>
+</head>
+<body>
+    <div class="vsc-sidebar">
+        <div class="sidebar-icon" style="background: var(--accent)"></div>
+        <div class="sidebar-icon"></div>
+        <div class="sidebar-icon"></div>
+    </div>
+
+    <div class="workspace">
+        <div class="tabs">
+            <div class="tab">atm.MiniLang ✕</div>
+        </div>
+
+        <div class="editor-container">
+            <button class="run-btn" onclick="startProgram()">▷ Run</button>
+            <div class="line-numbers" id="line-nums"></div>
+            <textarea id="code-editor" oninput="updateLineNumbers()" spellcheck="false">show "--- WELCOME TO MiniLang SECURE BANK ---"
+create variable balance as 0
+create variable name as "None"
+create variable exit as 0
+create variable account_created as 0
+
+while exit == 0 do
+    show ""
+    show "======= ATM MENU ======="
+    show "1. Create New Account"
+    show "2. Deposit Money"
+    show "3. Withdraw Money"
+    show "4. Check Balance & Details"
+    show "5. Exit"
+    show "========================"
+    show "Choose option (1-5):"
+    create variable choice as listen
+
+    if choice == 1 then
+        show "Enter your full name:"
+        name = listen
+        show "Enter initial deposit ($):"
+        balance = listen
+        account_created = 1
+        show "Account created successfully for " + name
+    end
+
+    if choice == 2 then
+        if account_created == 0 then
+            show "Error: Please create an account first!"
+        otherwise
+            show "Enter deposit amount:"
+            create variable dep as listen
+            balance = balance + dep
+            show "Successfully deposited $" + dep
+        end
+    end
+
+    if choice == 3 then
+        if account_created == 0 then
+            show "Error: Please create an account first!"
+        otherwise
+            show "Enter withdrawal amount:"
+            create variable with as listen
+            if with > balance then
+                show "Error: Insufficient Funds!"
+            otherwise
+                balance = balance - with
+                show "Successfully withdrew $" + with
+            end
+        end
+    end
+
+    if choice == 4 then
+        if account_created == 0 then
+            show "Error: No account found!"
+        otherwise
+            show "Account Holder: " + name
+            show "Current Balance: $" + balance
+        end
+    end
+
+    if choice == 5 then
+        show "Thank you for banking with MiniLang!"
+        exit = 1
+    end
+end</textarea>
+        </div>
+
+        <!-- RESIZER -->
+        <div class="resizer" id="resizer"></div>
+
+        <div class="terminal-container" id="terminal">
+            <div class="terminal-header">
+                <span class="active-term">TERMINAL</span>
+                <span>DEBUG</span>
+            </div>
+            <div id="terminal-output">Ready for ATM session...</div>
+            <div class="input-line" id="input-area" style="display: none;">
+                <span class="prompt">❯</span>
+                <input type="text" id="terminal-input" onkeydown="handleInput(event)" autofocus>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // RESIZING LOGIC
+        const resizer = document.getElementById('resizer');
+        const terminal = document.getElementById('terminal');
+        let isResizing = false;
+
+        resizer.addEventListener('mousedown', (e) => { isResizing = true; document.body.style.cursor = 'ns-resize'; });
+        document.addEventListener('mousemove', (e) => {
+            if (!isResizing) return;
+            let newHeight = window.innerHeight - e.clientY;
+            if (newHeight > 100 && newHeight < window.innerHeight - 100) {
+                terminal.style.height = newHeight + 'px';
+            }
+        });
+        document.addEventListener('mouseup', () => { isResizing = false; document.body.style.cursor = 'default'; });
+
+        // INTERPRETER LOGIC
+        let programLines = [];
+        let currentLineIndex = 0;
+        let variables = {};
+        let currentVarName = "";
+        let loopStack = [];
+
+        function updateLineNumbers() {
+            const lines = document.getElementById('code-editor').value.split('\n').length;
+            const nums = Array.from({length: lines}, (_, i) => i + 1).join('<br>');
+            document.getElementById('line-nums').innerHTML = nums;
+        }
+        updateLineNumbers();
+
+        function startProgram() {
+            const code = document.getElementById('code-editor').value;
+            programLines = code.split('\n').map(l => l.trim()).filter(l => l !== "");
+            currentLineIndex = 0;
+            variables = {};
+            loopStack = [];
+            document.getElementById('terminal-output').innerHTML = "";
+            executeNext();
+        }
+
+        function evaluateExpr(expr) {
+            let tokens = expr.split(' ');
+            let result = "";
+            for (let t of tokens) {
+                t = t.trim();
+                if (variables[t] !== undefined) result += variables[t];
+                else result += t;
+            }
+            try { return eval(result); } catch(e) { return result.replace(/"/g, ''); }
+        }
+
+        function executeNext() {
+            while (currentLineIndex < programLines.length) {
+                let line = programLines[currentLineIndex];
+                if (line.startsWith('show')) {
+                    let raw = line.split('show')[1].trim();
+                    printToTerminal(evaluateExpr(raw));
+                } 
+                else if (line.startsWith('create variable')) {
+                    let parts = line.split('variable')[1].split('as');
+                    let varName = parts[0].trim();
+                    let valExpr = parts[1].trim();
+                    if (valExpr === 'listen') { currentVarName = varName; showInputArea(); currentLineIndex++; return; }
+                    else { variables[varName] = evaluateExpr(valExpr); }
+                }
+                else if (line.includes('=') && !line.includes('==') && !line.startsWith('if') && !line.startsWith('while')) {
+                    let [varName, expr] = line.split('=').map(s => s.trim());
+                    if (expr === 'listen') { currentVarName = varName; showInputArea(); currentLineIndex++; return; }
+                    variables[varName] = evaluateExpr(expr);
+                }
+                else if (line.startsWith('while')) {
+                    let condition = line.split('while')[1].split('do')[0].trim();
+                    if (evaluateExpr(condition)) { loopStack.push(currentLineIndex); } 
+                    else { let depth = 1; while (depth > 0) { currentLineIndex++; if (programLines[currentLineIndex].startsWith('while')) depth++; if (programLines[currentLineIndex] === 'end') depth--; } }
+                }
+                else if (line.startsWith('if')) {
+                    let condition = line.split('if')[1].split('then')[0].trim();
+                    if (!evaluateExpr(condition)) { let depth = 1; while (depth > 0) { currentLineIndex++; if (programLines[currentLineIndex].startsWith('if')) depth++; if (programLines[currentLineIndex] === 'otherwise' && depth === 1) break; if (programLines[currentLineIndex] === 'end') depth--; } }
+                }
+                else if (line === 'otherwise') { let depth = 1; while (depth > 0) { currentLineIndex++; if (programLines[currentLineIndex].startsWith('if')) depth++; if (programLines[currentLineIndex] === 'end') depth--; } }
+                else if (line === 'end') { if (loopStack.length > 0) { let loopStart = loopStack[loopStack.length - 1]; let condition = programLines[loopStart].split('while')[1].split('do')[0].trim(); if (evaluateExpr(condition)) { currentLineIndex = loopStart; } else { loopStack.pop(); } } }
+                currentLineIndex++;
+            }
+            printToTerminal("\n[Session Ended]");
+            hideInputArea();
+        }
+
+        function printToTerminal(text) {
+            const output = document.getElementById('terminal-output');
+            output.innerHTML += text + "\n";
+            output.scrollTop = output.scrollHeight; // Auto-scroll!
+        }
+
+        function showInputArea() {
+            document.getElementById('input-area').style.display = "flex";
+            document.getElementById('terminal-input').value = "";
+            document.getElementById('terminal-input').focus();
+        }
+
+        function hideInputArea() { document.getElementById('input-area').style.display = "none"; }
+
+        function handleInput(event) {
+            if (event.key === "Enter") {
+                const val = document.getElementById('terminal-input').value;
+                variables[currentVarName] = val;
+                printToTerminal("> " + val);
+                hideInputArea();
+                executeNext();
+            }
+        }
+    </script>
+</body>
+</html>
